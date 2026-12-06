@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Six-axis inverse kinematics | Zhalgasbek Tleu</title>
+  <link rel="stylesheet" href="simulator.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/controls/":"./vendor/controls/"}}</script>
+</head>
+<body>
+  <main class="simulator" aria-label="Interactive six-axis robotic manipulator simulator">
+    <header class="sim-header">
+      <div><span class="eyebrow">6-DOF / DAMPED LEAST SQUARES</span><h1>Move a target. Solve a pose.</h1></div>
+      <span id="status" class="status" role="status" aria-live="polite">Loading 3D scene…</span>
+    </header>
+    <div id="fallback" class="fallback" hidden></div>
+    <div class="workspace">
+      <section class="scene-panel" aria-label="3D manipulator workspace">
+        <div id="viewport" class="viewport">
+          <div class="scene-legend"><span><i class="target-key"></i>Target</span><span><i class="actual-key"></i>Tool</span><span><i class="trail-key"></i>Trajectory</span></div>
+          <div class="axis-key" aria-hidden="true"><span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z ↑</span></div>
+        </div>
+        <p class="scene-help">Drag the target’s arrows or square handles to move it. Drag empty space to orbit; scroll or pinch to zoom.</p>
+        <div class="toolbar" aria-label="Simulation controls">
+          <button type="button" id="home" disabled>Home</button>
+          <button type="button" id="demo" class="primary" disabled>Demo</button>
+          <button type="button" id="stop" disabled>Stop</button>
+          <button type="button" id="clear" disabled>Clear Trajectory</button>
+        </div>
+      </section>
+      <aside class="controls" aria-label="Target position and joint angles">
+        <fieldset id="target-controls" disabled>
+          <legend>Cartesian target <span>metres</span></legend>
+          <div class="axis-control"><label for="target-x">X</label><input id="target-x" type="range" min="-1.15" max="1.15" step="0.001"><input id="number-x" type="number" min="-1.15" max="1.15" step="0.01" aria-label="Target X in metres"></div>
+          <div class="axis-control"><label for="target-y">Y</label><input id="target-y" type="range" min="-1.15" max="1.15" step="0.001"><input id="number-y" type="number" min="-1.15" max="1.15" step="0.01" aria-label="Target Y in metres"></div>
+          <div class="axis-control"><label for="target-z">Z</label><input id="target-z" type="range" min="0.05" max="1.35" step="0.001"><input id="number-z" type="number" min="0.05" max="1.35" step="0.01" aria-label="Target Z in metres"></div>
+        </fieldset>
+        <div class="joint-heading"><h2>Joint angles</h2><span>degrees</span></div>
+        <dl class="joints">
+          <div><dt>J1 · Base</dt><dd id="joint-0">—</dd></div><div><dt>J2 · Shoulder</dt><dd id="joint-1">—</dd></div><div><dt>J3 · Elbow</dt><dd id="joint-2">—</dd></div><div><dt>J4 · Wrist roll</dt><dd id="joint-3">—</dd></div><div><dt>J5 · Wrist pitch</dt><dd id="joint-4">—</dd></div><div><dt>J6 · Tool roll</dt><dd id="joint-5">—</dd></div>
+        </dl>
+        <p class="model-note">Illustrative six-axis model, not a digital twin of the rover’s five-axis arm. Tool orientation is held fixed; Z is vertical. No collision or dynamics model.</p>
+      </aside>
+    </div>
+    <section class="readouts" aria-label="Live positioning measurements">
+      <div><h2>Target position <span>m · X / Y / Z</span></h2><output id="target-readout">—</output></div>
+      <div><h2>Actual position <span>m · X / Y / Z</span></h2><output id="actual-readout">—</output></div>
+      <div><h2>Positioning error <span>Euclidean distance</span></h2><output id="error-readout">—</output></div>
+    </section>
+    <footer><span>Position tolerance: 1 mm · orientation tolerance: 0.86°</span><span id="trail-count">0 trajectory points</span></footer>
+    <noscript><p class="fallback">Enable JavaScript to use the interactive simulator.</p></noscript>
+  </main>
+  <script type="module" src="loader.js"></script>
+</body>
+</html>
