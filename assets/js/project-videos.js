@@ -14,6 +14,9 @@ document.querySelectorAll('#projects video').forEach((video) => {
   video.loop = true;
   video.playsInline = true;
   video.controls = false;
+  video.removeAttribute('controls');
+  video.disablePictureInPicture = true;
+  video.disableRemotePlayback = true;
   video.addEventListener('volumechange', keepSilent);
   video.addEventListener('play', keepSilent);
   video.addEventListener('loadeddata', play);
