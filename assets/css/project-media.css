@@ -68,3 +68,10 @@
 #projects .overview-media-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;min-width:0}
 #projects .project-overview-with-media .overview-media-pair>.contribution-media{grid-column:auto;grid-row:auto}
 @media(max-width:760px){#projects .overview-media-pair{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+#projects .system-architecture{margin:24px 0 0;min-width:0}
+#projects .system-architecture img{display:block;width:100%;height:auto;border:0;border-radius:12px}
+#projects .system-architecture figcaption{font-size:var(--text-small);color:#64748b;margin-top:8px}
+
+#projects .architecture-copy h4{font-size:var(--text-heading);margin:0 0 12px}
+#projects .architecture-copy{max-width:790px}
