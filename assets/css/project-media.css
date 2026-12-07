@@ -63,3 +63,8 @@
 #projects .media-gallery-controls button{flex:1;font-size:11px;line-height:1.4;padding:8px 6px;border:1px solid transparent;border-radius:6px;background:transparent;color:#64748b}
 #projects .media-gallery-controls button[aria-pressed="true"]{background:#EEF0F2;color:#172033;border-color:#E2E4E7}
 #projects .media-gallery-controls button:hover{background:#F5F6F7}
+
+#projects .project-overview-with-media{grid-template-columns:minmax(0,1fr);gap:20px}
+#projects .overview-media-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;min-width:0}
+#projects .project-overview-with-media .overview-media-pair>.contribution-media{grid-column:auto;grid-row:auto}
+@media(max-width:760px){#projects .overview-media-pair{grid-template-columns:minmax(0,1fr);gap:16px}}
