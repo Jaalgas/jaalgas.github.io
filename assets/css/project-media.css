@@ -1,0 +1,12 @@
+/* Match the former HRI image width: half of the project row, less its gap. */
+#projects article.project{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+#projects article.project>.body{order:0}
+#projects .project-media-gallery{order:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:start;gap:36px;width:100%;min-width:0}
+#projects .project-media-frame{display:grid;place-items:center;width:calc((100% - 36px)/2);aspect-ratio:4/3;padding:16px;overflow:hidden;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc;min-width:0}
+#projects .project-media-frame>a{display:block;width:100%;height:100%;min-width:0;min-height:0}
+#projects .project-media-frame img,#projects .project-media-frame video{display:block;position:static;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;border-radius:0}
+#projects dialog .project-media-frame{width:100%;margin:20px auto}
+@media(max-width:760px){
+  #projects .project-media-gallery{gap:18px}
+  #projects .project-media-frame{width:100%;padding:12px}
+}
