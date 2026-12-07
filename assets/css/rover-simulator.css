@@ -1,13 +1,4 @@
 ﻿.rover-project-group{min-width:0;margin-bottom:12px}
-.rover-project-actions{display:flex;flex-wrap:wrap;gap:10px}
-.rover-project-actions button{font-family:Inter,Arial,sans-serif}
-.rover-project-actions button:focus-visible{outline:2px solid #087b8b;outline-offset:3px}
-.rover-project-actions button[aria-expanded="true"]{color:#087b8b;border-color:#087b8b;background:#f1f8f8}
-.rover-demo{min-width:0;padding-top:8px;border-top:1px solid #e2e8f0}
-.rover-demo[hidden]{display:none!important}
-.rover-simulator-intro{padding:0 0 8px;min-width:0}
-.rover-simulator-intro h3{font-size:22px;letter-spacing:-.4px;line-height:1.3;margin:0 0 12px;color:#172033}
-.rover-simulator-intro p{font-size:14px;line-height:1.7;margin:0 0 12px}
-.rover-simulator-note{font-size:12px!important;color:#64748b}
-.rover-simulator-frame{display:block;width:100%;height:720px;min-width:0;border:1px solid #dce3eb;border-radius:10px;background:#fff}
-@media(max-width:760px){.rover-simulator-intro h3{font-size:20px}.rover-simulator-frame{height:1200px}}
+.rover-demo{min-width:0}
+.rover-simulator-frame{display:block;width:100%;height:720px;min-width:0;border:0;border-radius:0;background:transparent}
+@media(max-width:760px){.rover-simulator-frame{height:1200px}}

@@ -1,3 +1,4 @@
+document.documentElement.classList.toggle('embedded', new URLSearchParams(location.search).has('embedded'));
 const reportSize = () => {
   if (window.parent !== window) {
     window.parent.postMessage({ type: 'rover-simulator:resize', height: Math.ceil(document.body.getBoundingClientRect().height) }, window.location.origin);

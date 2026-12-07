@@ -147,7 +147,6 @@ function wakeTarget() {
 function clearTrail() {
   trailSize = 0; lastTrailPoint = null;
   trailGeometry.setDrawRange(0, 0);
-  document.getElementById('trail-count').textContent = '0 trajectory points';
   needsDraw = true;
 }
 function addTrail(point) {
@@ -184,7 +183,6 @@ function updateReadouts() {
   document.getElementById('actual-readout').textContent = formatPosition(state.position);
   document.getElementById('error-readout').textContent = `${(error.position * 1000).toFixed(2)} mm`;
   q.forEach((v, i) => { document.getElementById(`joint-${i}`).textContent = `${(v / DEG).toFixed(1)}°`; });
-  document.getElementById('trail-count').textContent = `${trailSize} trajectory points`;
   if (mode === 'stopped') setStatus('Stopped · change target to resume', 'stopped');
   else if (mode === 'demo') setStatus('Demo · following a closed path');
   else if (converged(error)) setStatus('Target reached');
