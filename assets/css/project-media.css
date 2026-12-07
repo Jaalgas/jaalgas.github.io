@@ -75,3 +75,5 @@
 
 #projects .architecture-copy h4{font-size:var(--text-heading);margin:0 0 12px}
 #projects .architecture-copy{max-width:790px}
+
+#projects .project-diagram{object-fit:contain}
