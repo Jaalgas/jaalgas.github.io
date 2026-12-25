@@ -1,4 +1,4 @@
-﻿/* Shared portfolio scale: one content width, type hierarchy and spacing system. */
+/* Shared portfolio scale: one content width, type hierarchy and spacing system. */
 :root{--page:#F5F6F7;--surface:#fff;--subtle:#EEF0F2;--border:#E2E4E7;--ink:#172033;--muted:#64748b;--accent:#087b8b;--content:1080px;--text-body:15px;--text-section:28px;--text-heading:20px;--text-small:13px;--space-section:48px;--radius:16px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -49,3 +49,15 @@ body>footer{max-width:calc(var(--content) + 56px);margin:auto;padding:24px 28px;
  html{scroll-padding-top:110px}
 }
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.contact-details>div{grid-template-columns:1fr;gap:4px}.panel h3{font-size:var(--text-heading)}}
+
+/* News and personal updates, following Skills. */
+#highlights .highlights-intro{margin:-12px 0 28px;color:var(--muted)}
+.highlights-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:28px}
+.highlight-news{min-width:0;padding-top:20px;border-top:1px solid var(--border)}
+.highlight-news .highlight-date{font-size:var(--text-small);color:var(--muted);margin:0 0 10px}
+.highlight-news h3{margin:0 0 10px;font-size:var(--text-heading)}
+.highlight-news>p:last-child{margin:0}
+@media(max-width:600px){.highlights-news{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+.highlight-photo{display:block;width:min(100%,240px);aspect-ratio:3/4;margin:16px auto 18px;overflow:hidden;border-radius:12px}
+.highlight-photo img{display:block;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:center;border-radius:12px}
