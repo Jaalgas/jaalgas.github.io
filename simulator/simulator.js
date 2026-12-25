@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { BASE, LINKS, HOME, HOME_TARGET, BOUNDS, DEG, forward, step, errors, converged, norm, subtract } from './kinematics.mjs';
+import { DEMO_SPEED, heartTarget, stepDemo } from './demo-path.mjs';
 
 THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
 const viewport = document.getElementById('viewport');
@@ -117,7 +118,9 @@ errorLine.frustumCulled = false;
 scene.add(errorLine);
 
 let q = HOME.slice(), state = forward(q), mode = 'target', stalled = 0;
+let collisionBlocked = null;
 let trailSize = 0, lastTrailPoint = null, demoTime = 0, previousTime = performance.now(), needsDraw = true;
+let demoReady = false;
 let sceneVisible = true, lastReadout = 0, directDrag = null;
 const status = document.getElementById('status');
 const demoButton = document.getElementById('demo');
@@ -140,6 +143,8 @@ function syncInputs() {
 function wakeTarget() {
   clampTarget();
   mode = 'target'; stalled = 0; needsDraw = true;
+  collisionBlocked = null;
+  trail.material.color.setHex(0x64748b);
   demoButton.setAttribute('aria-pressed', 'false');
   syncInputs();
 }
@@ -184,7 +189,8 @@ function updateReadouts() {
   document.getElementById('error-readout').textContent = `${(error.position * 1000).toFixed(2)} mm`;
   q.forEach((v, i) => { document.getElementById(`joint-${i}`).textContent = `${(v / DEG).toFixed(1)}°`; });
   if (mode === 'stopped') setStatus('Stopped · change target to resume', 'stopped');
-  else if (mode === 'demo') setStatus('Demo · following a closed path');
+  else if (collisionBlocked) setStatus(`${{ self: 'Self-collision', base: 'Base clearance', ground: 'Ground clearance' }[collisionBlocked]} limit · move target away`, 'warning');
+  else if (mode === 'demo') setStatus(demoReady ? 'Demo · drawing a heart' : 'Demo · moving to heart start');
   else if (converged(error)) setStatus('Target reached');
   else if (norm(subtract(targetArray(), BASE)) > maximumReach) setStatus('Outside reach · move target closer', 'warning');
   else if (stalled > 75) setStatus('Reach / joint limit · move target closer', 'warning');
@@ -258,7 +264,11 @@ document.getElementById('home').addEventListener('click', () => {
   clearTrail(); wakeTarget(); updateRobot(); updateReadouts();
 });
 demoButton.addEventListener('click', () => {
-  mode = 'demo'; demoTime = 0; stalled = 0;
+  mode = 'demo'; demoTime = 0; stalled = 0; demoReady = false; collisionBlocked = null;
+  clearTrail();
+  trail.material.color.setHex(0xe05270);
+  target.position.fromArray(heartTarget(0));
+  syncInputs(); needsDraw = true;
   demoButton.setAttribute('aria-pressed', 'true');
 });
 document.getElementById('stop').addEventListener('click', () => {
@@ -293,15 +303,22 @@ function animate(now) {
   previousTime = now;
   if (document.hidden || !sceneVisible) return;
   if (mode === 'demo' && !transform.dragging && !directDrag) {
-    demoTime += dt * 0.45;
-    target.position.set(0.65 + 0.055 * Math.sin(2 * demoTime), 0.2 + 0.14 * Math.sin(demoTime), 0.5 + 0.11 * Math.cos(demoTime));
+    if (!demoReady && converged(errors(state, targetArray()))) {
+      demoReady = true;
+      clearTrail(); addTrail(state.position);
+    }
+    if (demoReady && !collisionBlocked) demoTime += dt * DEMO_SPEED;
+    target.position.fromArray(heartTarget(demoTime));
     syncInputs(); needsDraw = true;
   }
   if (mode !== 'stopped') {
-    const result = step(q, targetArray());
+    const result = mode === 'demo' ? stepDemo(q, targetArray()) : step(q, targetArray());
     q = result.q; state = result.state;
+    collisionBlocked = result.blocked || null;
     if (result.moved) {
-      stalled = 0; addTrail(state.position); updateRobot(); needsDraw = true;
+      stalled = 0;
+      if (mode !== 'demo' || demoReady) addTrail(state.position);
+      updateRobot(); needsDraw = true;
     } else if (!converged(result.error)) { stalled++; }
     // Refresh the error segment even when the best available pose cannot move.
     if (needsDraw) updateRobot();
@@ -315,7 +332,7 @@ requestAnimationFrame(animate);
 
 // Read-only inspection hook for reproducible browser checks; no mutable state.
 window.roverSimulator = Object.freeze({
-  snapshot: () => ({ joints: q.slice(), target: targetArray(), actual: state.position.slice(), error: errors(state, targetArray()).position, mode, trailPoints: trailSize, camera: camera.position.toArray() }),
+  snapshot: () => ({ joints: q.slice(), target: targetArray(), actual: state.position.slice(), error: errors(state, targetArray()).position, mode, collisionBlocked, trailPoints: trailSize, camera: camera.position.toArray() }),
   targetOnScreen: () => {
     const point = target.position.clone().project(camera), rect = renderer.domElement.getBoundingClientRect();
     return { x: rect.left + (point.x + 1) * rect.width / 2, y: rect.top + (1 - point.y) * rect.height / 2 };

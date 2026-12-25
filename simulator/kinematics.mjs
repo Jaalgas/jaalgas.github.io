@@ -1,4 +1,6 @@
 // Units: metres and radians. This illustrative 6R chain is not rover CAD.
+import { collisionInfo, motionCollision } from './collision.mjs';
+
 export const DEG = Math.PI / 180;
 export const BASE = [0, 0, 0.18];
 export const AXES = [[0, 0, 1], [0, 1, 0], [0, 1, 0], [1, 0, 0], [0, 1, 0], [1, 0, 0]];
@@ -11,6 +13,7 @@ export const ORIENTATION_TOLERANCE = 0.015;
 const ORIENTATION_WEIGHT = 0.22;
 const IDENTITY = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 export const norm = v => Math.hypot(...v);
+const LINK_LENGTHS = LINKS.map(norm);
 export const subtract = (a, b) => a.map((v, i) => v - b[i]);
 const add = (a, b) => a.map((v, i) => v + b[i]);
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -106,6 +109,8 @@ export function converged(error) {
 
 export function step(q, target, orientation = TOOL_ORIENTATION) {
   const state = forward(q), error = errors(state, target, orientation);
+  const initialCollision = collisionInfo(state);
+  if (initialCollision) return { q: q.slice(), state, error, moved: false, blocked: initialCollision.kind };
   if (converged(error)) return { q: q.slice(), state, error, moved: false };
   const j = jacobian(state);
   // More damping for large errors; a positive floor keeps singular poses stable.
@@ -117,12 +122,17 @@ export function step(q, target, orientation = TOOL_ORIENTATION) {
   const max = Math.max(...delta.map(Math.abs));
   if (max > 0.09) delta = delta.map(v => v * 0.09 / max);
   // Joint limits and backtracking avoid a diverging jump near singularities.
+  let blocked = null;
   for (const scale of [1, 0.5, 0.25, 0.125]) {
     const next = q.map((v, i) => Math.max(LIMITS[i][0], Math.min(LIMITS[i][1], v + delta[i] * scale)));
     const nextState = forward(next), nextError = errors(nextState, target, orientation);
-    if (nextError.cost < error.cost - 1e-12) return { q: next, state: nextState, error: nextError, moved: true };
+    if (nextError.cost < error.cost - 1e-12) {
+      const collision = motionCollision(q, next, forward, LINK_LENGTHS);
+      if (collision) { blocked = collision.kind; continue; }
+      return { q: next, state: nextState, error: nextError, moved: true };
+    }
   }
-  return { q: q.slice(), state, error, moved: false };
+  return { q: q.slice(), state, error, moved: false, blocked };
 }
 
 export function solve(target, initial = HOME, iterations = 500, orientation = TOOL_ORIENTATION) {

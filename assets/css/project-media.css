@@ -10,6 +10,9 @@
 #projects .case-study{display:block;border:0;border-radius:0;box-shadow:none;background:transparent;padding:0;overflow:visible;min-width:0}
 #projects .project-overview{position:static;z-index:auto;backdrop-filter:none;background:transparent;border:0;max-width:790px;margin:0 0 32px}
 #projects .project-overview h3{font-size:var(--text-section);letter-spacing:-.8px;margin:6px 0 18px}
+#projects .project-heading{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+#projects .project-overview .project-heading h3{margin:0;min-width:0}
+#projects .project-avatar{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:cover;object-position:50% 35%;border:1px solid #E2E4E7;border-radius:50%}
 #projects .project-overview h4,#projects .contributions-heading{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 14px}
 #projects .case-study p{font-size:var(--text-body);line-height:1.7;margin:0 0 12px}
 #projects .project-overview .project-tools{font-size:13px;color:#64748b;margin:12px 0 0}
@@ -18,6 +21,8 @@
 #projects .contribution{min-width:0}
 #projects .contribution+.contribution{border-top:1px solid #E2E4E7;padding-top:28px}
 #projects .contribution-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;gap:32px}
+#projects .arm-control .contribution-layout{display:block}
+#projects .arm-control .contribution-copy{max-width:none}
 #projects .contribution-copy{grid-column:1;grid-row:1;min-width:0}
 #projects .contribution-copy h4{font-size:var(--text-heading);line-height:1.3;letter-spacing:-.4px;color:#172033;margin:0 0 12px}
 #projects .contribution-copy p:last-child{margin-bottom:0}
@@ -58,6 +63,12 @@
 #projects .contribution .contribution-media-group>.contribution-media{grid-column:auto;grid-row:auto}
 @media(max-width:760px){#projects .contribution .contribution-media-group{grid-column:1;grid-row:2}}
 
+#projects .arm-control .contribution-media-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+#projects .arm-control .contribution-media{aspect-ratio:16/9;background:#f8fafc;border-radius:16px;overflow:hidden;isolation:isolate}
+#projects .arm-control .project-media{object-fit:cover;border-radius:16px}
+#projects .arm-control .rover-demo{margin-top:24px}
+@media(max-width:760px){#projects .arm-control .contribution-media-group{grid-template-columns:minmax(0,1fr);gap:16px}}
+
 #projects .contribution-media-group>[hidden]{display:none}
 #projects .media-gallery-controls{display:flex;gap:6px;flex-wrap:wrap}
 #projects .media-gallery-controls button{flex:1;font-size:11px;line-height:1.4;padding:8px 6px;border:1px solid transparent;border-radius:6px;background:transparent;color:#64748b}
@@ -71,9 +82,14 @@
 
 #projects .system-architecture{margin:24px 0 0;min-width:0}
 #projects .system-architecture img{display:block;width:100%;height:auto;border:0;border-radius:12px}
-#projects .system-architecture figcaption{font-size:var(--text-small);color:#64748b;margin-top:8px}
+#projects .system-architecture figcaption,#projects .controller-media figcaption{font-size:var(--text-small);color:#64748b;margin-top:8px}
+#projects .controller-media{aspect-ratio:auto;overflow:visible}
+#projects .controller-media .project-media{height:auto}
+#projects .controller-media figcaption{text-align:center}
 
 #projects .architecture-copy h4{font-size:var(--text-heading);margin:0 0 12px}
 #projects .architecture-copy{max-width:790px}
 
 #projects .project-diagram{object-fit:contain}
+#projects video[aria-label="QT Robot remote control demonstration"]{width:auto;height:100%;max-width:100%;margin:0 auto;object-fit:contain;border-radius:16px}
+#projects .contribution-media:has(>video[aria-label="QT Robot remote control demonstration"]){display:flex;justify-content:center;border-radius:16px;overflow:hidden;isolation:isolate}
